@@ -177,13 +177,15 @@ export class StateManager {
      */
     async remove(key = StateManager.KEY_DEFAULT, trigger = StateManager.TRIGGER_DELETE) {
 
+        const object = this.domainMap.get(key);
+
         this.domainMap.delete(key);
         this.errorMap.delete(key);
 
         this.initialized = true;
 
-        if (this.domainMap.has(key)) {
-            this.signalDomainChange([new StateChange(this.domainMap.get(key), key, StateManager.CHANGE_REMOVE)], trigger);
+        if (object) {
+            this.signalDomainChange([new StateChange(object, key, StateManager.CHANGE_REMOVE)], trigger);
         }
 
         if (StateManager.KEY_DEFAULT !== key) {

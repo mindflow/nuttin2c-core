@@ -84,4 +84,12 @@ export class Component {
         return this.elementMap.get(id);
     }
 
+    /**
+     * @param {string} id 
+     * @param {BaseElement}
+     */
+    removeChild (id, value) {
+        this.elementMap.get(id).removeChild(value);
+    }
+
 }

@@ -237,4 +237,28 @@ export class BaseElement extends MappedContainerElement {
         LOG.warn("No valid input to prepend the element");
         LOG.warn(input);
     }
+
+    removeChild(input) {
+        if(this.containerElement.firstChild === null) {
+            this.addChild(input);
+        }
+        if (input.containerElement !== undefined && input.containerElement !== null) {
+            this.containerElement.removeChild(input.containerElement);
+            return;
+        }
+        if (input && input.rootElement) {
+            this.containerElement.removeChild(input.rootElement.containerElement);
+            return;
+        }
+        if (input instanceof ContainerText) {
+            this.containerElement.removeChild(input);
+            return;
+        }
+        if (input instanceof Element) {
+            this.containerElement.removeChild(input);
+            return;
+        }
+        LOG.warn("No valid input to remove the element");
+        LOG.warn(input);
+    }
 }

@@ -239,9 +239,6 @@ export class BaseElement extends MappedContainerElement {
     }
 
     removeChild(input) {
-        if(this.containerElement.firstChild === null) {
-            this.addChild(input);
-        }
         if (input.containerElement !== undefined && input.containerElement !== null) {
             this.containerElement.removeChild(input.containerElement);
             return;

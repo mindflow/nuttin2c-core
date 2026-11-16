@@ -24,6 +24,14 @@ export class TextareaInputElement extends AbstractInputElement{
         this.containerElement.innerHTML = value;
     }
 
+    get value() {
+        return this.containerElement.value;
+    }
+
+    set value(value) {
+        this.containerElement.value = value;
+    }
+
     addChild(input) {
         super.addChild(input);
         this.value = this.innerHTML;

@@ -1,6 +1,5 @@
 import { ModuleRunner } from "./moduleRunner.js";
 import { Navigation } from "./navigation/navigation.js";
-import { TrailNode } from "./navigation/trailNode.js";
 
 let activeModuleRunner = null;
 

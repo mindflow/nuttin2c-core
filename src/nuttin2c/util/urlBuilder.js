@@ -133,6 +133,15 @@ export class UrlBuilder {
         return this;
     }
 
+    /**
+     * @param {String[]} anchorArray 
+     * @param {String} joinChar
+     * @returns {UrlBuilder}
+     */
+    withAnchorArray(anchorArray, joinChar = "") {
+        return this.withAnchor(anchorArray.join(joinChar));
+    }
+
     withAnchorParamString(key, value) {
         if (this.anchorParameterMap == null) {
             this.anchorParameterMap = new Map();

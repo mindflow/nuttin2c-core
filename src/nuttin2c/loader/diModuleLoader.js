@@ -27,13 +27,12 @@ export class DiModuleLoader extends ModuleLoader {
      * @returns {Promise<Module>}
      */
     async load() {
-        try {
-            const module = await this.importModule();
-            await this.interceptorsPass();
+        const module = await this.importModule();
+        if (await this.interceptorsPass()) {
             return await MindiInjector.inject(module, this.config);
-        } catch(reason) {
-            LOG.warn("Module loader failed " + reason);
-            throw reason;
+        } else {
+            LOG.warn("Interceptor interrupted module");
+            throw new Error("Interceptor interrupted module");
         }
     }
 

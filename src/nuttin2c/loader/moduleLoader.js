@@ -71,11 +71,10 @@ export class ModuleLoader {
      * @returns {Promise<Main>}
      */
     async load() {
-        try {
-            const module = await this.importModule();
-            await this.interceptorsPass();
+        const module = await this.importModule();
+        if (await this.interceptorsPass()) {
             return module;
-        } catch(reason) {
+        } else {
             LOG.warn("Filter rejected " + reason);
             return null;
         }
@@ -85,16 +84,20 @@ export class ModuleLoader {
      * 
      * @returns {Promise}
      */
-    interceptorsPass() {
+    async interceptorsPass() {
         const interceptors = this.loaderInterceptors;
         if (interceptors && interceptors.length > 0) {
-            let interceptorPromiseChain = interceptors[0].process();
-            for (let i = 1; i < interceptors.length; i++) {
-                interceptorPromiseChain = interceptorPromiseChain.then(interceptors[i]);
+            if (!await interceptors[0].process()) {
+                return false;
             }
-            return interceptorPromiseChain;
+
+            for (let i = 1; i < interceptors.length; i++) {
+                if (!await interceptors[i].process()) {
+                    return false;
+                }
+            }
         }
-        return Promise.resolve();
+        return true;
     }
 
     async importModule() {

@@ -81,7 +81,7 @@ export class SelectElement extends BaseElement {
      * Returns the value given any processing rules
      */
     set value(value){
-        this.containerElement.value = value;
+        this.containerElement.value = String(value);
         if (this.containerElement.value === value) {
             this.containerElement.dispatchEvent('change');
         } else if (value !== null && value !== undefined) {

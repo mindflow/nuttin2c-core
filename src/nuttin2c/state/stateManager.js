@@ -1,5 +1,7 @@
-import { Method } from "coreutil_v1";
+import { Logger, Method } from "coreutil_v1";
 import { StateChange } from "./stateChange";
+
+const LOG = new Logger("StateManager");
 
 /**
  * StateManager
@@ -91,6 +93,12 @@ export class StateManager {
         this.signalErrorChange(error, key);
     }
 
+    /**
+     * 
+     * @param {Array} array 
+     * @param {string} property The name of the property of the objects to use as key
+     * @param {*} trigger  The trigger type for the update (e.g., StateManager.TRIGGER_READ)
+     */
     async updateDomainByArray(array, property, trigger = StateManager.TRIGGER_READ) {
         if (!Array.isArray(array)) {
             throw new Error("updateDomainArray expects an array");
@@ -146,8 +154,8 @@ export class StateManager {
     /**
      * 
      * @param {any} object the domain object to update
-     * @param {string} trigger the trigger type that caused the update
      * @param {string} key the key associated with the domain object
+     * @param {string} trigger the trigger type that caused the update
      * @returns {any} the proxied domain object after the update
      */
     async updateDomain(object, key = StateManager.KEY_DEFAULT, trigger = StateManager.TRIGGER_READ) {

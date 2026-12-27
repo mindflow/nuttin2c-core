@@ -40,9 +40,6 @@ export class HttpCallBuilder {
         /** @type {Method} */
         this.progressCallbackMethod = null;
 
-        /** @type {boolean} */
-        this.downloadResponse = false;
-
     }
 
     /**
@@ -62,15 +59,6 @@ export class HttpCallBuilder {
      */
     successMapping(code, mapperFunction = () => { return null; }) {
         this.successMappingMap.set(code, mapperFunction);
-        return this;
-    }
-
-    /**
-     * 
-     * @returns {HttpCallBuilder<ContainerDownload>}
-     */
-    asDownload() {
-        this.downloadResponse = true;
         return this;
     }
 
@@ -141,7 +129,15 @@ export class HttpCallBuilder {
      * @returns {Promise<T>}
      */
     async get() {
-        const response = Client.get(this.url, this.authorization, this.connectionTimeoutValue, this.downloadResponse);
+        const response = Client.get(this.url, this.authorization, this.connectionTimeoutValue);
+        return this.asTypeMappedPromise(response);
+    }
+
+    /**
+     * @returns {Promise<T>}
+     */
+    async download() {
+        const response = Client.download(this.url, this.authorization, this.connectionTimeoutValue);
         return this.asTypeMappedPromise(response);
     }
 

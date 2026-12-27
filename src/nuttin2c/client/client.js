@@ -10,7 +10,7 @@ export class Client {
      * @param {Number} timeout
      * @returns {Promise<ContainerHttpResponse>|Promise<ContainerDownload>}
      */
-    static get(url, authorization = null, timeout = 1000, download = false) {
+    static get(url, authorization = null, timeout = 1000) {
         const headers = Client.getHeader(authorization);
         const params =  {
             headers: headers,
@@ -18,10 +18,25 @@ export class Client {
             mode: 'cors', // no-cors, cors, *same-origin
             redirect: 'follow' // manual, *follow, error
         }
-        if (download) {
-            return ContainerHttpClient.download(url.toString(), params, timeout);
-        }
         return ContainerHttpClient.fetch(url.toString(), params, timeout);
+    }
+
+    /**
+     * 
+     * @param {String} url 
+     * @param {String} authorization
+     * @param {Number} timeout
+     * @returns {Promise<ContainerHttpResponse>|Promise<ContainerDownload>}
+     */
+    static download(url, authorization = null, timeout = 1000) {
+        const headers = Client.getHeader(authorization);
+        const params =  {
+            headers: headers,
+            method: 'GET',
+            mode: 'cors', // no-cors, cors, *same-origin
+            redirect: 'follow' // manual, *follow, error
+        }
+        return ContainerHttpClient.download(url.toString(), params, timeout);
     }
 
     /**

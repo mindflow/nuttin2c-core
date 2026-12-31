@@ -21,10 +21,10 @@ export class TrailProcessor {
      * @param {any} currentObject
      * @param {TrailNode} trailNode 
      * @param {boolean} replaceCurrentUrl
-     * @param {boolean} includeWaypoints
+     * @param {boolean} includeWaypointsAsHistory
      * @returns {any}
      */
-    static uiNavigate(fun, currentObject, trailNode, replaceCurrentUrl = false, includeWaypoints = false) {
+    static uiNavigate(fun, currentObject, trailNode, replaceCurrentUrl = false, includeWaypointsAsHistory = false) {
         const trailNodesPath = TrailProcessor.nodesPathByFunction(fun, trailNode);
 
         let response = null;
@@ -34,7 +34,10 @@ export class TrailProcessor {
         }
 
         let currentTrail = "";
+        let lastTrailNode = trailNodesPath[trailNodesPath.length - 1];
+
         for (const trailNode of trailNodesPath) {
+            lastTrailNode = trailNode;
 
             if (!trailNode.trail) {
                 throw new Error("TrailProcessor.uiNavigate: TrailNode in path has no trail defined");
@@ -45,16 +48,19 @@ export class TrailProcessor {
             if (trailNode.property && currentObject[trailNode.property]) {
                 currentObject = currentObject[trailNode.property];
             }
-            if (trailNode.waypoint) {
+            if (lastTrailNode !== trailNode && trailNode.waypoint) {
                 response = trailNode.waypoint.call(currentObject);
             }
-            if (includeWaypoints) {
+            if (includeWaypointsAsHistory) {
                 const url = UrlBuilder.create().withUrl(ContainerUrl.currentUrl()).withAnchor(currentTrail).build();
                 History.pushUrl(url, url.toString(), null);
             }
         }
+        if (lastTrailNode && lastTrailNode.destination) {
+            response = lastTrailNode.destination.call(currentObject);
+        }
 
-        if (!includeWaypoints) {
+        if (!includeWaypointsAsHistory) {
             const url = UrlBuilder.create().withUrl(ContainerUrl.currentUrl()).withAnchor(currentTrail).build();
             if (replaceCurrentUrl) {
                 History.replaceUrl(url, url.toString(), null);
@@ -90,14 +96,14 @@ export class TrailProcessor {
             return response;
         }
 
-        let lastTrailNode = null;
+        let lastTrailNode = trailNodesPath[trailNodesPath.length - 1];
         for (const trailNode of trailNodesPath) {
             lastTrailNode = trailNode;
 
             if (trailNode.property) {
                 currentObject = currentObject[trailNode.property];
             }
-            if (trailNode.waypoint) {
+            if (lastTrailNode !== trailNode && trailNode.waypoint) {
                 response = trailNode.waypoint.call(currentObject);
             }
         }

@@ -5,7 +5,7 @@ import { MindiInjector,
     SingletonConfig,
     PrototypeConfig, 
     Config } from "mindi_v1";
-import { ArrayUtils, Logger, Method, StringUtils } from  "coreutil_v1";
+import { ArrayUtils, TypeId, Logger, Method, StringUtils } from  "coreutil_v1";
 import { ContainerEvent, ContainerUrl } from "containerbridge_v1";
 import { ComponentConfigProcessor } from "./component/componentConfigProcessor.js";
 import { TemplateRegistry } from "./template/templateRegistry.js";
@@ -156,7 +156,7 @@ export class Application extends ModuleRunner {
      */
     windowTemplateRegistry() {
         window.templateRegistry = () => {
-            const typeConfig = ConfigAccessor.typeConfigByName(TemplateRegistry.name, this.config);
+            const typeConfig = ConfigAccessor.typeConfigByTypeId(TypeId.get(TemplateRegistry), this.config);
             LOG.info(typeConfig.instanceHolder().instance);
         }
     }
@@ -166,7 +166,7 @@ export class Application extends ModuleRunner {
      */
     windowStyleRegistry() {
         window.styleRegistry = () => {
-            const typeConfig = ConfigAccessor.typeConfigByName(StylesRegistry.name, this.config);
+            const typeConfig = ConfigAccessor.typeConfigByTypeId(TypeId.get(StylesRegistry), this.config);
             LOG.info(typeConfig.instanceHolder().instance);
         }
     }

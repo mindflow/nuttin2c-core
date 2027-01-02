@@ -1,4 +1,4 @@
-import { Logger } from "coreutil_v1";
+import { TypeId, Logger } from "coreutil_v1";
 import { StylesRegistry } from "./stylesRegistry.js";
 import { TypeConfig } from "mindi_v1";
 
@@ -28,7 +28,7 @@ export class StylesLoader {
         const stylesMap = new Map();
         configEntries.forEach((configEntry, key) => {
             if(configEntry.classReference.STYLES_URL) {
-                stylesMap.set(configEntry.classReference.name, configEntry.classReference.STYLES_URL);
+                stylesMap.set(TypeId.get(configEntry.classReference), configEntry.classReference.STYLES_URL);
             }
             return true;
         }, this); 

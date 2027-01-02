@@ -1,4 +1,4 @@
-import { Map, List, Logger } from "coreutil_v1";
+import { Map, List, Logger, TypeId } from "coreutil_v1";
 import { CanvasRoot } from "./canvasRoot.js";
 import { HTML } from "../html/html.js";
 import { BaseElement } from "../element/baseElement.js";
@@ -12,7 +12,8 @@ const enabledStyles = new List();
 
 export class CanvasStyles {
 
-    static setStyle(name, source) {
+    static setStyle(type, source) {
+        const name = TypeId.get(type);
         if(styles.contains(name)) {
             styles.get(name).setChild(new TextnodeElement(source.getStylesSource()));
         } else {
@@ -24,7 +25,8 @@ export class CanvasStyles {
         }
     }
 
-    static removeStyle(name) {
+    static removeStyle(type) {
+        const name = TypeId.get(type);
         if(enabledStyles.contains(name)) {
             enabledStyles.remove(name);
             CanvasRoot.removeElement(name);
@@ -34,8 +36,9 @@ export class CanvasStyles {
         }
     }
 
-    static disableStyle(name, ownerId = 0) {
-        CanvasStyles.removeStyleOwner(name, ownerId);
+    static disableStyle(type, ownerId = 0) {
+        const name = TypeId.get(type);
+        CanvasStyles.removeStyleOwner(type, ownerId);
         if(CanvasStyles.hasStyleOwner(name)) {
             return;
         }
@@ -49,8 +52,9 @@ export class CanvasStyles {
         }
     }
 
-    static enableStyle(name, ownerId = 0) {
-        CanvasStyles.addStyleOwner(name, ownerId);
+    static enableStyle(type, ownerId = 0) {
+        const name = TypeId.get(type);
+        CanvasStyles.addStyleOwner(type, ownerId);
         if(!styles.contains(name)) {
             LOG.error("Style does not exist: " + name);
             return;
@@ -61,7 +65,9 @@ export class CanvasStyles {
         }
     }
 
-    static addStyleOwner(name, ownerId) {
+
+    static addStyleOwner(type, ownerId) {
+        const name = TypeId.get(type);
         if(!styleOwners.contains(name)) {
             styleOwners.set(name, new List());
         }
@@ -70,14 +76,16 @@ export class CanvasStyles {
         }
     }
 
-    static removeStyleOwner(name, ownerId) {
+    static removeStyleOwner(type, ownerId) {
+        const name = TypeId.get(type);
         if(!styleOwners.contains(name)) {
             return;
         }
         styleOwners.get(name).remove(ownerId);
     }
 
-    static hasStyleOwner(name) {
+    static hasStyleOwner(type) {
+        const name = TypeId.get(type);
         if(!styleOwners.contains(name)) {
             return false;
         }

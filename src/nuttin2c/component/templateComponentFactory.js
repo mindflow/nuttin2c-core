@@ -1,6 +1,6 @@
 import { InjectionPoint } from "mindi_v1";
 import { DomTree } from "xmlparser_v1";
-import { Logger } from "coreutil_v1";
+import { TypeId, Logger } from "coreutil_v1";
 import { Component } from "./component.js";
 import { UniqueIdRegistry } from "./uniqueIdRegistry.js";
 import { ElementRegistrator } from "./elementRegistrator.js";
@@ -46,15 +46,16 @@ export class TemplateComponentFactory extends ComponentFactory{
         new DomTree(template.getTemplateSource(), elementRegistrator).load();
 
         if (classType.STYLES_URL) {
-            this.mountStyles(classType.name);
+            this.mountStyles(classType);
         }
 
         return new Component(elementRegistrator.componentIndex, elementRegistrator.rootElement, elementRegistrator.getElementMap());
     }
 
-    mountStyles(name) {
+    mountStyles(classType) {
+        const name = TypeId.get(classType);
         if (this.stylesRegistry.contains(name)) {
-            CanvasStyles.setStyle(name, this.stylesRegistry.get(name));
+            CanvasStyles.setStyle(classType, this.stylesRegistry.get(name));
         }
     }
 
